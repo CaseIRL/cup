@@ -1,0 +1,17 @@
+/* Core */
+
+@import "core/fonts.css";
+@import "core/base.css";
+@import "core/root.css";
+@import "core/animations.css";
+@import "core/panel.css";
+@import "core/surfaces.css";
+
+/* Components */
+
+@import "components/button.css";
+@import "components/forms.css";
+@import "components/display.css";
+@import "components/lists.css";
+@import "components/slots.css";
+@import "components/layout.css";

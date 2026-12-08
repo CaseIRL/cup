@@ -1,0 +1,213 @@
+.c_field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--field-gap);
+}
+
+.field_label {
+    font-size: var(--field-label-size);
+    color: var(--field-label-color);
+}
+
+.c_input input,
+.c_input textarea {
+    width: 100%;
+    height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    outline: none;
+    user-select: text;
+}
+
+.c_input textarea {
+    height: auto;
+    padding: 6px 8px;
+    resize: vertical;
+}
+
+.c_input input:focus,
+.c_input textarea:focus {
+    border: var(--field-focus-border);
+}
+
+/* number input */
+.c_input input[type=number] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.c_input input[type=number]::-webkit-inner-spin-button,
+.c_input input[type=number]::-webkit-outer-spin-button {
+    display: none;
+}
+
+/* select */
+.select_trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-size: var(--field-size);
+    cursor: pointer;
+    outline: none;
+}
+
+.select_trigger:focus-visible,
+.c_select.is_open .select_trigger {
+    border: var(--field-focus-border);
+}
+
+.c_select.is_disabled .select_trigger {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.select_text {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.select_text.is_placeholder {
+    color: var(--select-placeholder-color);
+}
+
+.select_arrow {
+    color: var(--select-arrow-color);
+    font-size: 10px;
+    transition: transform 0.15s;
+}
+
+.c_select.is_open .select_arrow {
+    transform: rotate(180deg);
+}
+
+/* toggle */
+.c_toggle {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.c_toggle input {
+    display: none;
+}
+
+.toggle_box {
+    position: relative;
+    flex: none;
+    width: 30px;
+    height: 16px;
+    border-radius: 8px;
+    background: var(--toggle-background);
+    transition: background 0.15s;
+}
+
+.toggle_box::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+}
+
+.c_toggle input:checked + .toggle_box {
+    background: var(--toggle-color);
+}
+
+.c_toggle input:checked + .toggle_box::after {
+    transform: translateX(14px);
+}
+
+.toggle_label {
+    font-size: var(--field-size);
+    color: var(--field-color);
+}
+
+/* slider */
+.slider_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.slider_value {
+    font-size: var(--field-label-size);
+    color: var(--field-color);
+}
+
+.c_slider input {
+    width: 100%;
+    accent-color: var(--slider-color);
+}
+
+/* search */
+.c_search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: var(--search-min-width);
+    height: var(--search-height);
+    padding: var(--search-padding);
+    border: var(--search-border);
+    border-radius: var(--search-radius);
+    background: var(--search-background);
+}
+
+.c_search:focus-within {
+    border: var(--search-focus-border);
+}
+
+.search_icon {
+    color: var(--search-icon-color);
+    font-size: 13px;
+}
+
+.c_search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--search-color);
+    font-family: inherit;
+    font-size: var(--search-size);
+    user-select: text;
+}
+
+.c_search input::placeholder {
+    color: var(--search-placeholder-color);
+}
+
+.search_clear {
+    display: none;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--search-icon-color);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.c_search.has_text .search_clear {
+    display: block;
+}

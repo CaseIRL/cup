@@ -1,0 +1,227 @@
+/* modal */
+.panel_backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--modal-backdrop);
+    pointer-events: auto;
+}
+
+.panel.is_modal {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* tooltip */
+.ui_tooltip {
+    position: fixed;
+    z-index: 10000;
+    max-width: var(--tooltip-max-width);
+    padding: 8px 10px;
+    border: var(--tooltip-border);
+    border-radius: var(--tooltip-radius);
+    background: var(--tooltip-background);
+    color: var(--tooltip-color);
+    font-family: var(--panel-font);
+    font-size: var(--tooltip-size);
+    pointer-events: none;
+}
+
+.tip_title {
+    color: var(--tooltip-title-color);
+    font-weight: 600;
+}
+
+.tip_sub {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.tip_text {
+    margin-top: 4px;
+    opacity: 0.85;
+}
+
+.tip_lines {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 6px;
+}
+
+.tip_line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.tip_label {
+    opacity: 0.6;
+}
+
+/* context menu */
+.ui_menu {
+    position: fixed;
+    z-index: 10001;
+    min-width: var(--menu-width);
+    padding: 4px;
+    border: var(--menu-border);
+    border-radius: var(--menu-radius);
+    background: var(--menu-background);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    font-family: var(--panel-font);
+}
+
+.menu_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--menu-color);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu_item:hover:not(:disabled) {
+    background: var(--menu-hover);
+}
+
+.menu_item.is_danger {
+    color: var(--menu-danger);
+}
+
+.menu_item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* select dropdown */
+.ui_dropdown {
+    position: fixed;
+    z-index: 10001;
+    max-height: var(--dropdown-max-height);
+    overflow-y: auto;
+    padding: var(--dropdown-padding);
+    border: var(--dropdown-border);
+    border-radius: var(--dropdown-radius);
+    background: var(--dropdown-background);
+    box-shadow: var(--dropdown-shadow);
+    font-family: var(--panel-font);
+}
+
+.dropdown_option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--dropdown-option-padding);
+    border-radius: 2px;
+    color: var(--dropdown-color);
+    font-size: var(--field-size);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.dropdown_option.is_highlight {
+    background: var(--dropdown-hover);
+}
+
+.dropdown_option.is_selected {
+    color: var(--dropdown-selected-color);
+}
+
+.dropdown_option.is_selected::after {
+    content: '✓';
+    margin-left: auto;
+    padding-left: 12px;
+}
+
+.dropdown_option.is_disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* toasts */
+#ui_toasts {
+    position: fixed;
+    z-index: 3;
+    top: var(--toast-top);
+    right: var(--toast-right);
+    display: flex;
+    flex-direction: column;
+    gap: var(--toast-gap);
+    width: var(--toast-width);
+    pointer-events: none;
+}
+
+.toast {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    overflow: hidden;
+    border: var(--toast-border);
+    border-left: 3px solid var(--toast-accent);
+    border-radius: var(--toast-radius);
+    background: var(--toast-background);
+    color: var(--toast-color);
+    font-family: var(--panel-font);
+    font-size: 13px;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: toast_in 0.15s ease-out;
+}
+
+.toast_info {
+    --toast-accent: var(--toast-info);
+}
+
+.toast_success {
+    --toast-accent: var(--toast-success);
+}
+
+.toast_error {
+    --toast-accent: var(--toast-error);
+}
+
+.toast_warn {
+    --toast-accent: var(--toast-warn);
+}
+
+.toast_icon {
+    color: var(--toast-accent);
+}
+
+.toast_title {
+    font-weight: 600;
+    color: #fff;
+}
+
+.toast_title:empty {
+    display: none;
+}
+
+.toast_text {
+    opacity: 0.85;
+}
+
+.toast_bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--toast-accent);
+    animation: toast_bar linear forwards;
+}
+
+.toast.is_leaving {
+    opacity: 0;
+    transform: translateX(12px);
+    transition: opacity 0.2s, transform 0.2s;
+}

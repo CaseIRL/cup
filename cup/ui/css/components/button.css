@@ -1,0 +1,24 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--button-height);
+    padding: var(--button-padding);
+    border: var(--button-border);
+    border-radius: var(--button-radius);
+    background: var(--button-background);
+    color: var(--button-color);
+    font-family: var(--button-font);
+    font-size: var(--button-size);
+    font-weight: var(--button-weight);
+    cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+    filter: var(--button-hover);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

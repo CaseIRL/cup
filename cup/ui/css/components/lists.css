@@ -1,0 +1,261 @@
+/* shared */
+.c_item.is_hidden {
+    display: none;
+}
+
+.c_item.is_disabled {
+    opacity: 0.4;
+}
+
+.is_clickable .c_item {
+    cursor: pointer;
+}
+
+/* list */
+.c_list {
+    display: flex;
+    flex-direction: column;
+}
+
+.list_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--list-row-padding);
+    border-bottom: var(--list-border);
+    border-left: 2px solid transparent;
+}
+
+.list_row:hover {
+    background: var(--list-hover);
+}
+
+.list_row.is_active {
+    background: var(--list-active-background);
+    border-left-color: var(--list-active-border);
+}
+
+.list_icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--list-icon-size);
+    height: var(--list-icon-size);
+    overflow: hidden;
+    font-size: 18px;
+}
+
+.list_icon:empty {
+    display: none;
+}
+
+.list_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.list_text {
+    flex: 1;
+    min-width: 0;
+}
+
+.list_title {
+    overflow: hidden;
+    color: var(--list-title-color);
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.list_sub {
+    color: var(--list-sub-color);
+    font-size: 11px;
+}
+
+.list_sub:empty {
+    display: none;
+}
+
+.list_right {
+    color: var(--list-right-color);
+    font-size: 12px;
+}
+
+/* cards */
+.c_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-width), 1fr));
+    gap: var(--card-gap);
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: var(--card-padding);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    background: var(--card-background);
+    text-align: center;
+}
+
+.card:hover {
+    background: var(--card-hover);
+}
+
+.card.is_active {
+    border: var(--card-active-border);
+}
+
+.card_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--card-icon-size);
+    height: var(--card-icon-size);
+    overflow: hidden;
+    font-size: calc(var(--card-icon-size) * 0.55);
+}
+
+.card_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card_title {
+    color: var(--card-title-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card_sub {
+    color: var(--card-sub-color);
+    font-size: 11px;
+}
+
+.card_sub:empty,
+.card_right:empty {
+    display: none;
+}
+
+.card_right {
+    color: var(--card-right-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card_badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 0 5px;
+    border-radius: 8px;
+    background: var(--card-badge-background);
+    color: #fff;
+    font-size: 10px;
+}
+
+.card_badge:empty {
+    display: none;
+}
+
+/* recipe */
+.c_recipe {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--recipe-padding);
+    border: var(--recipe-border);
+    border-radius: 2px;
+    background: var(--recipe-background);
+}
+
+.recipe_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recipe_icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border: var(--slot-border);
+    background: var(--slot-background);
+    font-size: 22px;
+}
+
+.recipe_icon img,
+.recipe_input_icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.recipe_title {
+    flex: 1;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recipe_count {
+    color: #b4b4b4;
+}
+
+.recipe_inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.recipe_input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b4b4b4;
+    font-size: 12px;
+}
+
+.recipe_input_icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.recipe_input_name {
+    flex: 1;
+}
+
+.recipe_input_qty.is_ok {
+    color: var(--recipe-ok);
+}
+
+.recipe_input_qty.is_short {
+    color: var(--recipe-bad);
+}
+
+.recipe_foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.recipe_time {
+    color: #888;
+    font-size: 11px;
+}

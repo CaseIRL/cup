@@ -1,0 +1,240 @@
+/*
+    Every value you can restyle. --accent is the main colour.
+    --{part}-{name} matches style = { part = { name = value } } in Lua.
+*/
+
+:root {
+    --accent: #f97316;
+
+    /* caret and scrollbars */
+    --caret-color: var(--accent);
+    --scrollbar-size: 6px;
+    --scrollbar-radius: 3px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
+
+    /* panel */
+    --panel-width: 280px;
+    --panel-radius: 4px;
+    --panel-border: 1px solid rgba(255, 255, 255, 0.12);
+    --panel-background: rgba(24, 24, 24, 0.95);
+    --panel-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --panel-font: system-ui, sans-serif;
+
+    --header-height: 32px;
+    --header-padding: 0 8px 0 12px;
+    --header-border: 1px solid rgba(255, 255, 255, 0.08);
+    --header-background: rgba(255, 255, 255, 0.04);
+
+    --title-font: inherit;
+    --title-size: 13px;
+    --title-weight: 600;
+    --title-color: #fff;
+
+    --close-size: 20px;
+    --close-radius: 2px;
+    --close-background: transparent;
+    --close-color: #b4b4b4;
+    --close-hover: brightness(1.3);
+
+    --body-padding: 12px;
+    --body-gap: 8px;
+    --body-max-height: none;
+    --body-overflow: visible;
+    --body-color: #b4b4b4;
+
+    --footer-align: flex-end;
+    --footer-gap: 6px;
+    --footer-padding: 8px 12px;
+    --footer-border: 1px solid rgba(255, 255, 255, 0.08);
+    --footer-background: transparent;
+
+    /* modal */
+    --modal-backdrop: rgba(0, 0, 0, 0.55);
+
+    /* button */
+    --button-font: var(--panel-font);
+    --button-height: 28px;
+    --button-padding: 0 12px;
+    --button-radius: 2px;
+    --button-border: 1px solid rgba(255, 255, 255, 0.15);
+    --button-background: rgba(255, 255, 255, 0.06);
+    --button-color: #fff;
+    --button-size: 13px;
+    --button-weight: 600;
+    --button-hover: brightness(1.25);
+
+    /* form fields */
+    --field-gap: 4px;
+    --field-height: 28px;
+    --field-padding: 0 8px;
+    --field-radius: 2px;
+    --field-border: 1px solid rgba(255, 255, 255, 0.12);
+    --field-focus-border: 1px solid var(--accent);
+    --field-background: rgba(0, 0, 0, 0.35);
+    --field-color: #fff;
+    --field-size: 13px;
+    --field-label-color: #b4b4b4;
+    --field-label-size: 11px;
+    --select-arrow-color: #888;
+    --select-placeholder-color: #777;
+    --dropdown-max-height: 220px;
+    --dropdown-padding: 4px;
+    --dropdown-radius: 3px;
+    --dropdown-border: 1px solid rgba(255, 255, 255, 0.15);
+    --dropdown-background: rgba(18, 18, 18, 0.98);
+    --dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --dropdown-color: #ddd;
+    --dropdown-hover: rgba(255, 255, 255, 0.1);
+    --dropdown-selected-color: var(--accent);
+    --dropdown-option-padding: 6px 10px;
+    --toggle-color: var(--accent);
+    --toggle-background: rgba(255, 255, 255, 0.15);
+    --slider-color: var(--accent);
+
+    /* search */
+    --search-height: 26px;
+    --search-min-width: 120px;
+    --search-padding: 0 8px;
+    --search-radius: 2px;
+    --search-border: 1px solid rgba(255, 255, 255, 0.12);
+    --search-focus-border: 1px solid var(--accent);
+    --search-background: rgba(0, 0, 0, 0.35);
+    --search-color: #fff;
+    --search-size: 12px;
+    --search-placeholder-color: #777;
+    --search-icon-color: #888;
+
+    /* display */
+    --heading-font: inherit;
+    --heading-size: 12px;
+    --heading-color: var(--accent);
+    --heading-line: 1px solid rgba(255, 255, 255, 0.2);
+    --heading-gap: 12px;
+    --heading-margin: 8px 0;
+
+    --kvp-padding: 4px 8px;
+    --kvp-size: 13px;
+    --kvp-border: none;
+    --kvp-stripe: rgba(255, 255, 255, 0.04);
+    --kvp-label-color: var(--accent);
+    --kvp-value-color: #fff;
+    --kvp-value-weight: 400;
+
+    --progress-height: 14px;
+    --progress-radius: 2px;
+    --progress-border: 1px solid rgba(255, 255, 255, 0.1);
+    --progress-background: rgba(0, 0, 0, 0.4);
+    --progress-color: var(--accent);
+    --progress-text-color: #fff;
+    --progress-size: 10px;
+    --progress-label-color: #b4b4b4;
+
+    --portrait-size: 64px;
+    --portrait-radius: 4px;
+    --portrait-border: 1px solid rgba(255, 255, 255, 0.15);
+    --portrait-background: rgba(255, 255, 255, 0.04);
+    --portrait-title-color: #fff;
+    --portrait-sub-color: #b4b4b4;
+
+    --key-background: rgba(255, 255, 255, 0.12);
+    --key-color: #fff;
+    --key-radius: 3px;
+
+    /* lists and cards */
+    --list-icon-size: 32px;
+    --list-row-padding: 6px 8px;
+    --list-border: 1px solid rgba(255, 255, 255, 0.06);
+    --list-hover: rgba(255, 255, 255, 0.06);
+    --list-active-background: rgba(255, 255, 255, 0.12);
+    --list-active-border: var(--accent);
+    --list-title-color: #fff;
+    --list-sub-color: #888;
+    --list-right-color: #b4b4b4;
+
+    --card-width: 110px;
+    --card-gap: 6px;
+    --card-padding: 8px;
+    --card-radius: 2px;
+    --card-border: 1px solid rgba(255, 255, 255, 0.1);
+    --card-background: rgba(255, 255, 255, 0.04);
+    --card-hover: rgba(255, 255, 255, 0.09);
+    --card-active-border: 1px solid var(--accent);
+    --card-icon-size: 40px;
+    --card-title-color: #fff;
+    --card-sub-color: #888;
+    --card-right-color: var(--accent);
+    --card-badge-background: rgba(0, 0, 0, 0.6);
+
+    /* slot grid & slots */
+    --slot-grid-max-height: 32vh;
+    --slot-grid-overflow: hidden auto;
+    --slot-grid-gap: 4px;
+
+    --slot-size: 56px;
+    --slot-radius: 2px;
+    --slot-border: 1px solid rgba(255, 255, 255, 0.1);
+    --slot-background: rgba(255, 255, 255, 0.04);
+    --slot-color: #fff;
+    --slot-hover: brightness(1.3);
+    --slot-target-border: 1px solid var(--accent);
+    --slot-count-size: 11px;
+    --slot-count-color: #fff;
+
+    --slot-bar-border-radius: 2px;
+    --slot-bar-background: rgba(0, 0, 0, 0.6);
+
+    /* recipe */
+    --recipe-padding: 10px;
+    --recipe-border: 1px solid rgba(255, 255, 255, 0.1);
+    --recipe-background: rgba(255, 255, 255, 0.03);
+    --recipe-ok: #66cc66;
+    --recipe-bad: #ee6666;
+
+    /* layout */
+    --group-gap: 8px;
+
+    --tab-gap: 4px;
+    --tab-height: 26px;
+    --tab-padding: 0 12px;
+    --tab-radius: 2px;
+    --tab-border: 1px solid rgba(255, 255, 255, 0.1);
+    --tab-background: transparent;
+    --tab-color: #b4b4b4;
+    --tab-size: 12px;
+    --tab-hover: brightness(1.3);
+    --tab-active-border: 1px solid var(--accent);
+    --tab-active-background: rgba(255, 255, 255, 0.1);
+    --tab-active-color: #fff;
+
+    /* overlays */
+    --tooltip-max-width: 240px;
+    --tooltip-size: 12px;
+    --tooltip-radius: 3px;
+    --tooltip-border: 1px solid rgba(255, 255, 255, 0.15);
+    --tooltip-background: rgba(12, 12, 12, 0.97);
+    --tooltip-color: #b4b4b4;
+    --tooltip-title-color: #fff;
+
+    --menu-width: 160px;
+    --menu-radius: 3px;
+    --menu-border: 1px solid rgba(255, 255, 255, 0.15);
+    --menu-background: rgba(18, 18, 18, 0.98);
+    --menu-color: #ddd;
+    --menu-hover: rgba(255, 255, 255, 0.1);
+    --menu-danger: #ee6666;
+
+    --toast-width: 280px;
+    --toast-top: 20px;
+    --toast-right: 20px;
+    --toast-gap: 8px;
+    --toast-radius: 0;
+    --toast-border: 1px solid rgba(255, 255, 255, 0.12);
+    --toast-background: rgba(20, 20, 20, 0.97);
+    --toast-color: #ddd;
+    --toast-info: #5b8def;
+    --toast-success: #4caf50;
+    --toast-error: #e53935;
+    --toast-warn: #f9a825;
+}

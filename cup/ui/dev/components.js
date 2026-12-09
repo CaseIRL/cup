@@ -184,7 +184,213 @@ export const components = {
                 { id: 'two', label: 'Second', children: [{ type: 'progress', value: 50, max: 100, label: 'Content of the second tab' }] }
             ]
         }])
-    }
+    },
+
+    color: {
+        title: 'color', sub: 'colour input, hex, swatches',
+        open: panel('color', 'color', [
+            {
+                type: 'color', id: 'accent', label: 'Accent Colour', value: '#4dcbc2', action: 'dev_value',
+                swatches: ['#ef4444', '#f97316', '#eab308', '#22c55e', '#4dcbc2', '#3b82f6', '#a855f7']
+            }
+        ])
+    },
+
+    stepper: {
+        title: 'stepper', sub: 'increment, decrement, min / max / step',
+        open: panel('stepper', 'stepper', [
+            { type: 'stepper', id: 'qty', label: 'Quantity', min: 1, max: 25, step: 1, value: 1, action: 'dev_value' }
+        ])
+    },
+
+    pager: {
+        title: 'pager', sub: 'previous / next page, total pages',
+        open: panel('pager', 'pager', [
+            { type: 'pager', id: 'page', page: 1, total_pages: 5, action: 'dev_page' }
+        ])
+    },
+
+    segmented: {
+        title: 'segmented', sub: 'segmented, chips, radio options',
+        open: panel('segmented', 'segmented', [
+            {
+                type: 'segmented', id: 'difficulty', label: 'Segmented', variant: 'segmented', value: 'Normal',
+                options: ['Easy', 'Normal', 'Hard'], action: 'dev_value'
+            },
+            {
+                type: 'segmented', id: 'tag', label: 'Chips', variant: 'chips', value: 'All',
+                options: ['All', 'Weapons', 'Medical', 'Tools'], action: 'dev_value'
+            },
+            {
+                type: 'segmented', id: 'priority', label: 'Radio', variant: 'radio', value: 'Medium',
+                options: ['Low', 'Medium', 'High'], action: 'dev_value'
+            }
+        ])
+    },
+
+    checkbox_list: {
+        title: 'checkbox_list', sub: 'multi-select options, permissions, filters',
+        open: panel('checkbox_list', 'checkbox_list', [
+            {
+                type: 'checkbox_list', id: 'perms', label: 'Permissions', value: ['garage'], action: 'dev_value',
+                options: [
+                    { value: 'garage', label: 'Garage Access', sub: 'Store and retrieve vehicles' },
+                    { value: 'safe', label: 'Safe Access', sub: 'Withdraw cash and items' },
+                    { value: 'hire', label: 'Manage Staff', sub: 'Invite and promote members' },
+                    { value: 'logs', label: 'View Logs', disabled: true }
+                ]
+            }
+        ])
+    },
+
+    accordion: {
+        title: 'accordion', sub: 'collapsible sections, nested components',
+        open: panel('accordion', 'accordion', [
+            {
+                type: 'accordion', id: 'sec', multiple: true,
+                sections: [
+                    {
+                        id: 'general', title: 'General', open: true,
+                        children: [
+                            { type: 'input', id: 'acc_name', label: 'Label', placeholder: 'Enter name...' },
+                            { type: 'toggle', id: 'acc_enabled', label: 'Enabled', value: true }
+                        ]
+                    },
+                    {
+                        id: 'stats', title: 'Stats',
+                        children: [
+                            {
+                                type: 'kvp',
+                                rows: [
+                                    { label: 'Level', value: 14 },
+                                    { label: 'Rating', value: '98%' }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ])
+    },
+
+    image: {
+        title: 'image', sub: 'single image, aspect ratio, gallery',
+        open: panel('image', 'image', [
+            {
+                type: 'image', id: 'single_img', src: 'https://placehold.co/640x360/090909/4dcbc2?text=Single+Image',
+                caption: 'Single Image', aspect: '16/9', fit: 'cover', action: 'dev_value'
+            },
+            {
+                type: 'image', id: 'gallery_img', aspect: '16/9', fit: 'cover', action: 'dev_value',
+                images: [
+                    { src: 'https://placehold.co/640x360/090909/4dcbc2?text=Image+1', caption: 'Image 1' },
+                    { src: 'https://placehold.co/640x360/090909/4dcbc2?text=Image+2', caption: 'Image 2' },
+                    { src: 'https://placehold.co/640x360/090909/4dcbc2?text=Image+3', caption: 'Image 3' }
+                ]
+            }
+        ])
+    },
+
+    table: {
+        title: 'table', sub: 'sortable columns, pagination, row click',
+        open: panel('table', 'table', [
+            {
+                type: 'table', id: 'roster_table', page_size: 4, sort_key: 'score', sort_dir: 'desc', action: 'dev_value',
+                columns: [
+                    { key: 'id', label: 'ID', sortable: true, align: 'left', width: '60px' },
+                    { key: 'name', label: 'Player', sortable: true, align: 'left' },
+                    { key: 'role', label: 'Role', sortable: true, align: 'left' },
+                    { key: 'score', label: 'Score', sortable: true, align: 'right' }
+                ],
+                rows: [
+                    { id: 1, name: 'Case', role: 'Lead', score: 940 },
+                    { id: 2, name: 'Alex', role: 'Medic', score: 620 },
+                    { id: 3, name: 'Sam', role: 'Driver', score: 810 },
+                    { id: 4, name: 'Riley', role: 'Guard', score: 450 },
+                    { id: 5, name: 'Jordan', role: 'Mechanic', score: 1120 },
+                    { id: 6, name: 'Taylor', role: 'Dispatch', score: 730 },
+                    { id: 7, name: 'Morgan', role: 'Scout', score: 515 }
+                ]
+            }
+        ])
+    },
+
+    keypad: {
+        title: 'keypad', sub: 'PIN entry, masked mode, submit action',
+        open: panel('keypad', 'keypad', [
+            {
+                type: 'keypad', id: 'door_pin', label: 'Door PIN (4 digits)', length: 4, masked: true, action: 'dev_value'
+            },
+            {
+                type: 'keypad', id: 'safe_code', label: 'Safe Code (6 digits)', length: 6, masked: false, action: 'dev_value'
+            }
+        ])
+    },
+
+    timer: {
+        title: 'timer', sub: 'countdown bar, circular ring, completion action',
+        open: panel('timer', 'timer', [
+            {
+                type: 'timer', id: 'bar_cd', label: 'Cooldown Bar', duration: 15, variant: 'bar', auto_start: true, action: 'dev_value'
+            },
+            {
+                type: 'timer', id: 'ring_cd', label: 'Action Ring', duration: 10, variant: 'ring', auto_start: true, action: 'dev_value'
+            }
+        ])
+    },
+    
+    hud_row: {
+        title: 'hud row', sub: 'status row layout using row + progress + kvp',
+        open: () => {
+            const id = 'demo_hud_row';
+            send({
+                action: 'ui:open',
+                id,
+                options: {
+                    default_pos: POS,
+                    header: false,
+                    input: false,
+                    escape: false,
+                    style: {
+                        panel: {
+                            width: '360px',
+                            background: 'transparent',
+                            border: 'none',
+                            shadow: 'none'
+                        }
+                    }
+                },
+                body: [
+                    {
+                        type: 'row',
+                        gap: '10px',
+                        align: 'center',
+                        children: [
+                            { type: 'portrait', icon: '🤿', grow: 0 },
+                            {
+                                type: 'kvp',
+                                grow: 1,
+                                rows: [
+                                    { key: 'temp', label: 'Temp', value: '37.0°C' },
+                                    { key: 'state', label: 'Status', value: 'NORM', color: '#4dcbc2' }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        type: 'row',
+                        gap: '8px',
+                        align: 'center',
+                        children: [
+                            { type: 'progress', id: 'hud_hp', label: 'Health', value: 85, max: 100, color: '#e53935', grow: 1 },
+                            { type: 'progress', id: 'hud_o2', label: 'Oxygen', value: 42, max: 100, color: '#4dcbc2', grow: 1 }
+                        ]
+                    }
+                ]
+            });
+            return [id];
+        }
+    },
 };
 
 export const overlays = {
@@ -215,7 +421,7 @@ export const overlays = {
         open: panel('context', 'context menu', [
             { type: 'button', label: 'Open a context menu', action: 'dev_context' }
         ])
-    }
+    },
 };
 
 export const overlay_ids = ['demo_modal_dialog'];
@@ -288,6 +494,10 @@ export function handle(action, data) {
                     { label: 'Disabled', disabled: true }
                 ]
             });
+            return true;
+
+        case 'dev_page':
+            toast('info', `${data.id}: page ${data.page} / ${data.total_pages}`);
             return true;
     }
 

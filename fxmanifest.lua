@@ -1,7 +1,7 @@
 fx_version "cerulean"
 games { "gta5", "rdr3" }
 name "cup"
-version "0.1.0"
+version "0.2.0"
 description "Case's UI Panel"
 license "MIT"
 author "CaseIRL"
@@ -14,7 +14,6 @@ files {
 }
 
 shared_script 'cup/init.lua'
-
 
 -- uncomment block to use example commands
 client_scripts {

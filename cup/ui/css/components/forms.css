@@ -211,3 +211,443 @@
 .c_search.has_text .search_clear {
     display: block;
 }
+
+/* color picker */
+.color_controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color_input {
+    flex: none;
+    width: var(--field-height);
+    height: var(--field-height);
+    padding: 2px;
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    cursor: pointer;
+}
+
+.color_input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color_input::-webkit-color-swatch {
+    border: none;
+    border-radius: calc(var(--field-radius) - 2px);
+}
+
+.color_hex {
+    flex: 1;
+    min-width: 0;
+    height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    outline: none;
+    user-select: text;
+}
+
+.color_input:focus,
+.color_hex:focus {
+    border: var(--field-focus-border);
+}
+
+.color_swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.color_swatch {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    cursor: pointer;
+    outline: none;
+}
+
+.color_swatch:focus-visible {
+    border: var(--field-focus-border);
+}
+
+.color_swatch.is_active {
+    box-shadow: 0 0 0 1px var(--field-color);
+}
+
+.c_color.is_disabled .color_input,
+.c_color.is_disabled .color_hex,
+.c_color.is_disabled .color_swatch {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* stepper */
+.stepper_box {
+    display: flex;
+    align-items: stretch;
+    height: var(--field-height);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    overflow: hidden;
+}
+
+.stepper_box:focus-within {
+    border: var(--field-focus-border);
+}
+
+.stepper_btn {
+    flex: none;
+    width: var(--field-height);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    line-height: 1;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+}
+
+.stepper_btn:hover:not(:disabled) {
+    background: var(--field-label-color, rgba(255, 255, 255, 0.08));
+}
+
+.stepper_btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.stepper_input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--field-padding);
+    border: none;
+    border-left: var(--field-border);
+    border-right: var(--field-border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    text-align: center;
+    outline: none;
+    user-select: text;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.stepper_input::-webkit-inner-spin-button,
+.stepper_input::-webkit-outer-spin-button {
+    display: none;
+}
+
+.c_stepper.is_disabled .stepper_box {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* segmented / chips / radio */
+.segmented_group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.c_segmented.is_segmented .segmented_group {
+    flex-wrap: nowrap;
+    gap: 0;
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    overflow: hidden;
+}
+
+.segmented_option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    line-height: 1.2;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+}
+
+.c_segmented.is_segmented .segmented_option {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-right: var(--field-border);
+    border-radius: 0;
+    background: transparent;
+}
+
+.c_segmented.is_segmented .segmented_option:last-child {
+    border-right: none;
+}
+
+.segmented_option:hover:not(:disabled) {
+    border-color: var(--field-focus-border-color, var(--field-color));
+}
+
+.c_segmented.is_segmented .segmented_option:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.segmented_option:focus-visible {
+    border: var(--field-focus-border);
+}
+
+.segmented_option.is_active {
+    border: var(--field-focus-border);
+    background: var(--field-active-background, var(--field-background));
+    color: var(--field-active-color, var(--field-color));
+}
+
+.c_segmented.is_segmented .segmented_option.is_active {
+    border: none;
+    box-shadow: inset 0 -2px 0 var(--field-color);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.segmented_dot {
+    width: 10px;
+    height: 10px;
+    border: var(--field-border);
+    border-radius: 50%;
+    flex: none;
+}
+
+.segmented_option.is_active .segmented_dot {
+    border-color: var(--field-color);
+    background: var(--field-color);
+}
+
+.segmented_option:disabled,
+.segmented_option.is_disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.c_segmented.is_disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* checkbox list */
+.checkbox_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.checkbox_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+}
+
+.checkbox_item:hover:not(:disabled) {
+    border-color: var(--field-focus-border-color, var(--field-color));
+}
+
+.checkbox_item:focus-visible {
+    border: var(--field-focus-border);
+}
+
+.checkbox_item.is_checked {
+    border: var(--field-focus-border);
+    background: var(--field-active-background, var(--field-background));
+}
+
+.checkbox_box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+}
+
+.checkbox_tick {
+    display: none;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--field-color);
+}
+
+.checkbox_item.is_checked .checkbox_box {
+    border-color: var(--field-color);
+    background: var(--field-color);
+}
+
+.checkbox_item.is_checked .checkbox_tick {
+    display: block;
+    color: var(--field-background);
+}
+
+.checkbox_text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.checkbox_label {
+    color: var(--field-color);
+    line-height: 1.25;
+}
+
+.checkbox_sub {
+    font-size: var(--field-label-size);
+    color: var(--field-label-color);
+    line-height: 1.2;
+}
+
+.checkbox_item:disabled,
+.checkbox_item.is_disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.c_checkbox_list.is_disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* keypad */
+.c_keypad {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.c_keypad_screen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+}
+
+.c_keypad_value {
+    flex: 1;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: var(--field-color);
+}
+
+.c_keypad_value.is_empty {
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    color: var(--field-label-color);
+}
+
+.c_keypad_back {
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: transparent;
+    color: var(--field-label-color);
+    font-family: inherit;
+    font-size: var(--field-label-size);
+    cursor: pointer;
+}
+
+.c_keypad_back:hover:not(:disabled) {
+    color: var(--field-color);
+    border: var(--field-focus-border);
+}
+
+.c_keypad_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.c_keypad_key {
+    min-height: var(--field-height);
+    padding: var(--field-padding);
+    border: var(--field-border);
+    border-radius: var(--field-radius);
+    background: var(--field-background);
+    color: var(--field-color);
+    font-family: inherit;
+    font-size: var(--field-size);
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+}
+
+.c_keypad_key:hover:not(:disabled) {
+    border: var(--field-focus-border);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.c_keypad_key:active:not(:disabled) {
+    background: var(--field-active-background, var(--field-background));
+}
+
+.c_keypad_key.is_clear {
+    color: var(--field-label-color);
+    font-weight: 400;
+}
+
+.c_keypad_key.is_submit {
+    border-color: var(--field-focus-border-color, var(--field-color));
+}
+
+.c_keypad_key:disabled,
+.c_keypad_back:disabled,
+.c_keypad.is_disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

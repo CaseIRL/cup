@@ -68,7 +68,7 @@
     /* form fields */
     --field-gap: 4px;
     --field-height: 28px;
-    --field-padding: 0 8px;
+    --field-padding: 4px 8px;
     --field-radius: 2px;
     --field-border: 1px solid rgba(255, 255, 255, 0.12);
     --field-focus-border: 1px solid var(--accent);

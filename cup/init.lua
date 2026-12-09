@@ -339,6 +339,17 @@ end
 --- @field on_confirm? function
 --- @field on_cancel? function
 
+--- @class CupPromptOptions
+--- @field title? string
+--- @field text? string
+--- @field label? string
+--- @field placeholder? string
+--- @field value? string
+--- @field confirm? string
+--- @field cancel? string
+--- @field on_confirm? function
+--- @field on_cancel? function
+
 --- Opens (or refreshes) a panel.
 --- On the server, pass `(src, id, data)`; on the client, pass `(id, data)`.
 --- @param src_or_id integer|string Player server ID on server, or panel ID on client.
@@ -506,11 +517,56 @@ function cup.confirm(src_or_id, id_or_opts, opts)
     return cup.open(id, panel)
 end
 
+--- Opens a modal prompt dialog with a text input, Confirm, and Cancel buttons.
+--- On the server, pass `(src, id, opts)`; on the client, pass `(id, opts)`.
+--- @param src_or_id integer|string Player server ID on server, or dialog/panel ID on client.
+--- @param id_or_opts string|CupPromptOptions Dialog/panel ID on server, or prompt options on client.
+--- @param opts? CupPromptOptions Prompt options when called on the server.
+--- @return boolean
+function cup.prompt(src_or_id, id_or_opts, opts)
+    local src, id, prompt_opts = cup.args(src_or_id, id_or_opts, opts)
+    if type(id) ~= "string" or type(prompt_opts) ~= "table" then return false end
+
+    local body = {}
+    if prompt_opts.text and prompt_opts.text ~= "" then
+        body[#body + 1] = { type = "html", html = "<p>" .. escape_html(prompt_opts.text) .. "</p>" }
+    end
+
+    body[#body + 1] = {
+        type = "input",
+        id = "value",
+        label = prompt_opts.label,
+        placeholder = prompt_opts.placeholder or "",
+        value = prompt_opts.value or "",
+    }
+
+    local on_confirm = prompt_opts.on_confirm
+    local confirm_handler = on_confirm and function(data, player_src)
+        local payload = type(data) == "table" and data or {}
+        local vals = type(payload.values) == "table" and payload.values or {}
+        payload.value = vals.value
+        return on_confirm(payload, player_src)
+    end or nil
+
+    local panel = {
+        options = { modal = true },
+        title = prompt_opts.title or "Enter value",
+        body = body,
+        footer = {
+            { type = "button", label = prompt_opts.cancel or "Cancel", should_close = true, on_action = prompt_opts.on_cancel },
+            { type = "button", label = prompt_opts.confirm or "Confirm", should_close = true, values = true, on_action = confirm_handler },
+        },
+    }
+
+    if cup.server then return cup.open(src, id, panel) end
+    return cup.open(id, panel)
+end
+
 --- @section Exports
 --- Standalone: other resources use exports.cup:open(...) and so on. Embedded: use the global cup.* directly.
 
 if not cup.embeded then
-    for _, name in ipairs({ "open", "update", "component", "close", "style", "items", "toast", "toast_clear", "context", "confirm" }) do
+    for _, name in ipairs({ "open", "update", "component", "close", "style", "items", "toast", "toast_clear", "context", "confirm", "prompt" }) do
         exports(name, cup[name])
     end
 end

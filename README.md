@@ -71,7 +71,7 @@ My plan for this is to use it in all future script updates where it will be requ
 ## Contributions
 
 I'm not currently looking for contributions, as CUP is primarily a personal UI kit.
-That said, I'm a big supporter of open source. You're more than welcome to fork the project, experiment with it.
+That said, I'm a big supporter of open source. You're more than welcome to fork the project and experiment with it.
 
 ## Support
 

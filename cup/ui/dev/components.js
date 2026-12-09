@@ -338,59 +338,6 @@ export const components = {
             }
         ])
     },
-    
-    hud_row: {
-        title: 'hud row', sub: 'status row layout using row + progress + kvp',
-        open: () => {
-            const id = 'demo_hud_row';
-            send({
-                action: 'ui:open',
-                id,
-                options: {
-                    default_pos: POS,
-                    header: false,
-                    input: false,
-                    escape: false,
-                    style: {
-                        panel: {
-                            width: '360px',
-                            background: 'transparent',
-                            border: 'none',
-                            shadow: 'none'
-                        }
-                    }
-                },
-                body: [
-                    {
-                        type: 'row',
-                        gap: '10px',
-                        align: 'center',
-                        children: [
-                            { type: 'portrait', icon: '🤿', grow: 0 },
-                            {
-                                type: 'kvp',
-                                grow: 1,
-                                rows: [
-                                    { key: 'temp', label: 'Temp', value: '37.0°C' },
-                                    { key: 'state', label: 'Status', value: 'NORM', color: '#4dcbc2' }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        type: 'row',
-                        gap: '8px',
-                        align: 'center',
-                        children: [
-                            { type: 'progress', id: 'hud_hp', label: 'Health', value: 85, max: 100, color: '#e53935', grow: 1 },
-                            { type: 'progress', id: 'hud_o2', label: 'Oxygen', value: 42, max: 100, color: '#4dcbc2', grow: 1 }
-                        ]
-                    }
-                ]
-            });
-            return [id];
-        }
-    },
 };
 
 export const overlays = {

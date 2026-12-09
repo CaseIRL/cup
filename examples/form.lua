@@ -4,6 +4,11 @@
 RegisterCommand('cup_form', function()
     cup.open('form', {
         title = 'Settings',
+        options = {
+            style = {
+                body = { max_height = '80vh', overflow = 'auto' },
+            },
+        },
         body = {
             { type = 'input', id = 'name', label = 'Name', placeholder = 'Your name' },
             { type = 'select', id = 'mode', label = 'Difficulty', value = 'Normal', options = { 'Easy', 'Normal', 'Hard' } },

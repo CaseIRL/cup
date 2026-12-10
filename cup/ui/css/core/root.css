@@ -167,7 +167,7 @@
     --card-right-color: var(--accent);
     --card-badge-background: rgba(0, 0, 0, 0.6);
 
-    /* slot grid & slots */
+    /* slot grid & item grid */
     --slot-grid-max-height: 32vh;
     --slot-grid-overflow: hidden auto;
     --slot-grid-gap: 4px;
@@ -184,6 +184,22 @@
 
     --slot-bar-border-radius: 2px;
     --slot-bar-background: rgba(0, 0, 0, 0.6);
+
+    --item-grid-cell: 56px;
+    --item-grid-border: 1px solid rgba(255, 255, 255, 0.1);
+    --item-grid-background: rgba(255, 255, 255, 0.03);
+    --item-grid-line: 1px solid rgba(255, 255, 255, 0.07);
+    --item-grid-ok: #66cc66;
+    --item-grid-over: #e0a040;
+    --item-grid-bad: #ee6666;
+
+    --item-border: 1px solid rgba(255, 255, 255, 0.22);
+    --item-radius: 2px;
+    --item-background: rgba(40, 46, 56, 0.92);
+    --item-color: #fff;
+    --item-hover: brightness(1.3);
+    --item-count-size: 11px;
+    --item-count-color: #fff;
 
     /* recipe */
     --recipe-padding: 10px;

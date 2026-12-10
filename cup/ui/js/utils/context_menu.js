@@ -38,6 +38,12 @@ export const context_menu = {
 
             $item.on('click', () => {
                 close();
+
+                if (item.run) {
+                    item.run(payload);
+                    return;
+                }
+
                 if (!item.action) return;
 
                 send_nui_callback(item.action, { ...payload, ...(item.data || {}) }).catch((err) => {

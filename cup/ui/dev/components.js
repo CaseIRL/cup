@@ -1,4 +1,4 @@
-import { send, toast, POS } from './data.js';
+import { send, toast, defs, POS } from './data.js';
 
 const slots = {
     1: { name: 'bread', count: 3 },
@@ -6,6 +6,41 @@ const slots = {
     6: { name: 'pistol', count: 1, durability: 70, metadata: { serial: 'CD67890' } },
     8: { name: 'phone', count: 1 }
 };
+
+const containers = {
+    bag: {
+        width: 8, height: 5,
+        items: [
+            { id: 'a1', name: 'rifle', count: 1, x: 1, y: 1, durability: 80 },
+            { id: 'a2', name: 'jacket', count: 1, x: 5, y: 1 },
+            { id: 'a3', name: 'bread', count: 3, x: 7, y: 1 },
+            { id: 'a4', name: 'water', count: 5, x: 8, y: 1 },
+            { id: 'a5', name: 'pistol', count: 1, x: 1, y: 3, durability: 70, metadata: { serial: 'CD67890' } },
+            { id: 'a6', name: 'phone', count: 1, x: 7, y: 3 }
+        ]
+    },
+    pockets: {
+        width: 8, height: 1,
+        items: [{ id: 'b1', name: 'key', count: 1, x: 1, y: 1 }]
+    }
+};
+
+let grid_id = 0;
+
+const grid_size = (it, rotated = it.rotated) => {
+    const d = defs[it.name];
+    return rotated ? [d.h, d.w] : [d.w, d.h];
+};
+
+const grid_fits = (c, x, y, w, h) => x >= 1 && y >= 1 && x + w - 1 <= c.width && y + h - 1 <= c.height;
+
+const grid_hits = (c, x, y, w, h, ignore = []) => c.items.filter((o) => {
+    if (ignore.includes(o)) return false;
+    const [ow, oh] = grid_size(o);
+    return x < o.x + ow && x + w > o.x && y < o.y + oh && y + h > o.y;
+});
+
+const grid_remove = (c, it) => c.items.splice(c.items.indexOf(it), 1);
 
 const panel = (id, title, body, { width = '320px', footer } = {}) => () => {
     const msg = {
@@ -153,6 +188,25 @@ export const components = {
             move_action: 'dev_slot_move',
             menu: [{ label: 'Use', action: 'dev_menu', data: { what: 'use' } }, { label: 'Drop', action: 'dev_menu', data: { what: 'drop' }, danger: true }]
         }], { width: '336px' })
+    },
+
+    item_grid: {
+        title: 'item_grid', sub: 'tarkov grid, multi-cell items, R to rotate',
+        open: panel('item_grid', 'item_grid', [
+            { type: 'search', id: 'q', placeholder: 'Search items...', filter: 'bag' },
+            { type: 'heading', text: 'Pockets' },
+            {
+                type: 'item_grid', id: 'pockets', width: containers.pockets.width, height: containers.pockets.height,
+                items: containers.pockets.items, move_action: 'dev_grid_move'
+            },
+            { type: 'heading', text: 'Backpack' },
+            {
+                type: 'item_grid', id: 'bag', width: containers.bag.width, height: containers.bag.height,
+                items: containers.bag.items, move_action: 'dev_grid_move',
+                use_action: 'dev_menu', data: { what: 'use' },
+                menu: [{ label: 'Use', action: 'dev_menu', data: { what: 'use' } }, { label: 'Drop', action: 'dev_menu', data: { what: 'drop' }, danger: true }]
+            }
+        ], { width: '475px' })
     },
 
     recipe: {
@@ -401,6 +455,64 @@ export function handle(action, data) {
             slots[data.to_slot] = moving;
 
             send({ action: 'ui:update', id: 'demo_slot_grid', components: { grid: { items: slots } } });
+            return true;
+        }
+
+        case 'dev_grid_move': {
+            const from = containers[data.from_grid];
+            const to = containers[data.to_grid];
+            const item = from?.items.find((i) => i.id === data.id);
+            if (!to || !item) return true;
+
+            const count = Math.min(data.count || item.count, item.count);
+            const whole = count === item.count;
+            const rotated = data.rotated === true;
+            const [w, h] = grid_size(item, rotated);
+            const { to_x: x, to_y: y } = data;
+
+            if (!grid_fits(to, x, y, w, h)) return true;
+
+            const hits = grid_hits(to, x, y, w, h, [item]);
+            if (hits.length > 1) return true;
+
+            if (hits.length === 1) {
+                const target = hits[0];
+
+                if (target.name === item.name) {
+                    target.count += count;
+                    if (whole) grid_remove(from, item);
+                    else item.count -= count;
+                } else if (whole) {
+                    const [tw, th] = grid_size(target);
+                    const room = grid_fits(from, item.x, item.y, tw, th) && grid_hits(from, item.x, item.y, tw, th, [item, target]).length === 0;
+
+                    if (!room) {
+                        toast('error', `${defs[target.name].label} does not fit in the gap`, 'Cannot swap');
+                        return true;
+                    }
+
+                    grid_remove(to, target);
+                    grid_remove(from, item);
+                    target.x = item.x;
+                    target.y = item.y;
+                    from.items.push(target);
+
+                    Object.assign(item, { x, y, rotated });
+                    to.items.push(item);
+                } else {
+                    return true;
+                }
+            } else if (whole) {
+                grid_remove(from, item);
+                Object.assign(item, { x, y, rotated });
+                to.items.push(item);
+            } else {
+                item.count -= count;
+                to.items.push({ ...item, id: `n${++grid_id}`, count, x, y, rotated });
+            }
+
+            const changed = { [data.from_grid]: { items: from.items }, [data.to_grid]: { items: to.items } };
+            send({ action: 'ui:update', id: 'demo_item_grid', components: changed });
             return true;
         }
 

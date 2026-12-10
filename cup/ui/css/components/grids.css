@@ -1,0 +1,301 @@
+.c_slot_grid {
+    display: grid;
+    gap: var(--slot-grid-gap);
+    width: max-content;
+    max-height: var(--slot-grid-max-height);
+    overflow: var(--slot-grid-overflow);
+    box-sizing: border-box;
+    padding-right: 1vh;
+}
+
+.slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--slot-size);
+    height: var(--slot-size);
+    overflow: hidden;
+    border: var(--slot-border);
+    border-radius: var(--slot-radius);
+    background: var(--slot-background);
+    color: var(--slot-color);
+}
+
+.slot.has_item {
+    cursor: grab;
+}
+
+.slot.has_item:hover {
+    filter: var(--slot-hover);
+}
+
+.slot.is_drag_source {
+    opacity: 0.35;
+}
+
+.slot.is_target {
+    border: var(--slot-target-border);
+}
+
+.slot.is_filtered {
+    opacity: 0.2;
+}
+
+.slot_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.slot_icon img,
+.slot_icon svg {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.slot_icon svg {
+    display: block;
+}
+
+.slot_icon i {
+    line-height: 1;
+    pointer-events: none;
+}
+
+.slot_count {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font-size: var(--slot-count-size);
+    color: var(--slot-count-color);
+    text-shadow: 0 1px 2px #000;
+}
+
+.slot_label {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    padding: 0 3px;
+    overflow: hidden;
+    font-size: 9px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.7;
+}
+
+.show_labels .slot_label {
+    display: block;
+}
+
+/* durability bar */
+.slot_bar {
+    display: none;
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 2px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: var(--slot-bar-border-radius);
+    background: var(--slot-bar-background);
+}
+
+.slot.has_dur .slot_bar {
+    display: block;
+}
+
+.slot_bar_fill {
+    width: 100%;
+    height: 100%;
+}
+
+/* empty named slots */
+.slot:not(.has_item) .slot_icon {
+    opacity: 0.2;
+}
+
+.slot:not(.has_item) .slot_label {
+    display: block;
+    opacity: 0.35;
+    top: auto;
+    bottom: 2px;
+}
+
+/* drag ghost */
+.slot_ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.85;
+    transform: translate(-50%, -50%);
+}
+
+/* Item Grid */
+
+.c_item_grid {
+    position: relative;
+    width: max-content;
+    box-sizing: border-box;
+    border: var(--item-grid-border);
+    background: var(--item-grid-background);
+}
+
+.ig_cells,
+.ig_items {
+    display: grid;
+    gap: 0;
+}
+
+.ig_items {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ig_cell {
+    box-sizing: border-box;
+    border-right: var(--item-grid-line);
+    border-bottom: var(--item-grid-line);
+}
+
+/* items */
+.ig_item {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: grab;
+    border: var(--item-border);
+    border-radius: var(--item-radius);
+    background: var(--item-background);
+    color: var(--item-color);
+}
+
+.ig_item:hover {
+    filter: var(--item-hover);
+}
+
+.ig_item.is_drag_source {
+    opacity: 0.3;
+}
+
+.ig_item.is_filtered {
+    opacity: 0.2;
+}
+
+.ig_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.ig_icon img,
+.ig_icon svg {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.ig_icon svg {
+    display: block;
+}
+
+.ig_icon i {
+    line-height: 1;
+    pointer-events: none;
+}
+
+.ig_count {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font-size: var(--item-count-size);
+    color: var(--item-count-color);
+    text-shadow: 0 1px 2px #000;
+}
+
+.ig_label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    padding: 0 3px;
+    overflow: hidden;
+    font-size: 9px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.7;
+}
+
+.ig_bar {
+    display: none;
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 2px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.ig_item.has_dur .ig_bar {
+    display: block;
+}
+
+.ig_bar_fill {
+    width: 100%;
+    height: 100%;
+}
+
+/* drop preview */
+.ig_preview {
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: var(--item-radius);
+}
+
+.ig_preview.is_ok {
+    border: 1px solid var(--item-grid-ok);
+    background: color-mix(in srgb, var(--item-grid-ok) 25%, transparent);
+}
+
+.ig_preview.is_over {
+    border: 1px solid var(--item-grid-over);
+    background: color-mix(in srgb, var(--item-grid-over) 25%, transparent);
+}
+
+.ig_preview.is_bad {
+    border: 1px solid var(--item-grid-bad);
+    background: color-mix(in srgb, var(--item-grid-bad) 25%, transparent);
+}
+
+/* drag ghost */
+.ig_ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.85;
+    cursor: grabbing;
+}
+
+/* rotate blocked */
+.ig_item.is_blocked {
+    animation: ig_shake 0.25s;
+}

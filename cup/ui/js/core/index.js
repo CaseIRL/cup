@@ -34,7 +34,8 @@ import { Recipe } from '../components/lists/Recipe.js';
 import { Pager } from '../components/lists/Pager.js';
 import { Table } from '../components/lists/Table.js';
 
-import { SlotGrid } from '../components/slots/SlotGrid.js';
+import { SlotGrid } from '../components/grids/SlotGrid.js';
+import { ItemGrid } from '../components/grids/ItemGrid.js';
 
 import { Group } from '../components/layout/Group.js';
 import { Tabs } from '../components/layout/Tabs.js';
@@ -69,6 +70,7 @@ register_component('pager', (d) => new Pager(d));
 register_component('table', (d) => new Table(d));
 
 register_component('slot_grid', (d) => new SlotGrid(d));
+register_component('item_grid', (d) => new ItemGrid(d));
 
 register_component('group', (d) => new Group(d));
 register_component('row', (d) => new Group({ direction: 'row', ...d }));

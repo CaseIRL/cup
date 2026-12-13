@@ -37,9 +37,6 @@ const grids = {
             6: { name: 'herb', count: 2 },
             7: { name: 'pistol', count: 1, durability: 80, metadata: { serial: 'AB12345' } },
             9: { name: 'key', count: 1 },
-            11: { name: 'helmet', count: 1, durability: 45 },
-            12: { name: 'jacket', count: 1 },
-            13: { name: 'boots', count: 1 }
         }
     },
     equip_left: { panel: 'character', items: {} },

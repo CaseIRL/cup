@@ -102,8 +102,6 @@ export class ItemGrid extends Component {
         if ('set' in data) this.set_some(data.set);
     }
 
-    /* data */
-
     normalize(entry, fallback_id) {
         const it = resolve(entry);
         const rotated = it.rotated === true;
@@ -149,8 +147,6 @@ export class ItemGrid extends Component {
     get_item(id) {
         return this.items[String(id)] || null;
     }
-
-    /* painting */
 
     paint_all() {
         Object.keys(this.nodes).forEach((id) => {
@@ -228,9 +224,6 @@ export class ItemGrid extends Component {
         });
     }
 
-    /* placement */
-
-    // Which items would a w x h box at x, y sit on? Returns null when it falls outside the grid.
     check(x, y, w, h, ignore) {
         if (x < 1 || y < 1 || x + w - 1 > this.width || y + h - 1 > this.height) return null;
 
@@ -240,7 +233,6 @@ export class ItemGrid extends Component {
         });
     }
 
-    // True when there is room for a w x h item anywhere, handy for pickups on the Lua side mirrored here.
     find_space(w, h, ignore) {
         for (let y = 1; y <= this.height - h + 1; y++) {
             for (let x = 1; x <= this.width - w + 1; x++) {
@@ -265,8 +257,6 @@ export class ItemGrid extends Component {
         const $grid = $(document.elementFromPoint(x, y)).closest('.c_item_grid');
         return $grid.length ? $grid.data('component') : null;
     }
-
-    /* events */
 
     bind() {
         const id_of = (e) => String($(e.currentTarget).attr('data-item'));
@@ -312,7 +302,6 @@ export class ItemGrid extends Component {
         this.$el.on('mouseleave', '.ig_item', () => tooltip.hide());
     }
 
-    // Rotate in place. Lua gets a normal move to the same cell with rotated flipped, so one on_move handles everything.
     rotate(id) {
         const item = this.items[id];
         if (!item || !this.move_action) return;
@@ -352,7 +341,6 @@ export class ItemGrid extends Component {
         const state = {
             ghost: null,
             rotated: item.rotated === true,
-            // where inside the item the player grabbed it, in cells
             grab_x: 0,
             grab_y: 0,
             cell: node.width / item.w,
@@ -384,7 +372,6 @@ export class ItemGrid extends Component {
             this.drag_to(state.last, item, base, state);
         };
 
-        // R, or a right click while dragging. Captured on window so nothing else can swallow it.
         const key = (ev) => {
             if (ev.repeat || (ev.code !== 'KeyR' && ev.key !== 'r' && ev.key !== 'R')) return;
             ev.preventDefault();
@@ -419,7 +406,6 @@ export class ItemGrid extends Component {
     }
 
     base_size(item) {
-        // the size with rotation undone
         return { w: item.bw, h: item.bh };
     }
 
@@ -452,7 +438,6 @@ export class ItemGrid extends Component {
 
         const { w, h } = this.dims(base, state);
 
-        // the ghost hangs from the cell the player grabbed
         state.ghost.css({
             left: ev.clientX - (state.grab_x + 0.5) * state.cell,
             top: ev.clientY - (state.grab_y + 0.5) * state.cell
@@ -474,7 +459,6 @@ export class ItemGrid extends Component {
         if (hits && hits.length === 0) kind = 'is_ok';
         else if (hits && hits.length === 1) kind = 'is_over';
 
-        // draw the box, clipped to the grid so it never leaks out
         const cx = Math.max(1, x);
         const cy = Math.max(1, y);
         const ex = Math.min(grid.width, x + w - 1);
@@ -517,7 +501,6 @@ export class ItemGrid extends Component {
             const same_spot = to === this && state.drop.x === item.x && state.drop.y === item.y && rotated === (item.rotated === true);
             if (same_spot) return;
 
-            // moving inside the same grid with no rules needs nothing from Lua, but we always ask it so it stays in charge
             if (this.move_action) {
                 this.send(this.move_action, {
                     from_grid: this.id,

@@ -1,7 +1,7 @@
 fx_version "cerulean"
 games { "gta5", "rdr3" }
 name "cup"
-version "0.3.0"
+version "0.4.0"
 description "Case's UI Panel"
 license "MIT"
 author "CaseIRL"

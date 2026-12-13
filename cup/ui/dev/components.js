@@ -12,7 +12,6 @@ const containers = {
         width: 8, height: 5,
         items: [
             { id: 'a1', name: 'rifle', count: 1, x: 1, y: 1, durability: 80 },
-            { id: 'a2', name: 'jacket', count: 1, x: 5, y: 1 },
             { id: 'a3', name: 'bread', count: 3, x: 7, y: 1 },
             { id: 'a4', name: 'water', count: 5, x: 8, y: 1 },
             { id: 'a5', name: 'pistol', count: 1, x: 1, y: 3, durability: 70, metadata: { serial: 'CD67890' } },

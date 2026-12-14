@@ -1,7 +1,7 @@
 /*
     Notes:
     The link between the UI and Lua. There are two NUI callbacks on the Lua side (cup/init.lua):
-    nui:handler        every click or change. It receives the payload plus action = the label of the Lua function to run.
+    cup_nui_handler        every click or change. It receives the payload plus action = the label of the Lua function to run.
     nui:remove_focus   tells Lua that nothing is open any more, so it can give the mouse and keyboard back.
 
     In a normal browser (testing) both are only logged and a nui_callback event is fired,
@@ -31,7 +31,7 @@ export async function send_nui_callback(action, data = {}) {
         return null;
     }
 
-    return post('nui:handler', { ...data, action });
+    return post('cup_nui_handler', { ...data, action });
 }
 
 export async function remove_focus() {

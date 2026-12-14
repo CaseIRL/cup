@@ -225,7 +225,7 @@ end
 
 if cup.server then
 
-    RegisterNetEvent(cup.resource_name .. ":server:nui_handler", function(data)
+    RegisterNetEvent(cup.resource_name .. ":server:cup_nui_handler", function(data)
         local src = source
         if type(data) ~= "table" or not data.action then return end
 
@@ -260,7 +260,7 @@ if cup.client then
         if type(message) == "table" then cup.receive(message) end
     end)
 
-    RegisterNUICallback("nui:handler", function(data, cb)
+    RegisterNUICallback("cup_nui_handler", function(data, cb)
         if type(data) ~= "table" or not data.action then
             return cb(false)
         end
@@ -271,7 +271,7 @@ if cup.client then
                 print(("^1[cup] function '%s' failed: %s^7"):format(data.action, err))
             end
         else
-            TriggerServerEvent(cup.resource_name .. ":server:nui_handler", data)
+            TriggerServerEvent(cup.resource_name .. ":server:cup_nui_handler", data)
         end
 
         if data.should_close then SetNuiFocus(false, false) end

@@ -14,7 +14,7 @@
     ui:context       show a context menu
 
     Sent back to Lua:
-    nui:handler        every click or change, as the payload plus action = the label of your function
+    cup_nui_handler        every click or change, as the payload plus action = the label of your function
     nui:remove_focus   the last panel that needs the mouse has closed
 
     Escape is handled here: it closes an open modal first, otherwise every panel that can be closed.
